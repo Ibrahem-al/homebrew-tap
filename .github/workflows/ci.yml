@@ -47,3 +47,29 @@ jobs:
       - run: brew install --build-from-source --verbose local/test/loadcap
       - run: brew test --verbose local/test/loadcap
       - run: brew audit --strict --online local/test/loadcap
+
+  published:
+    # the command from the README, against what is on main now
+    name: brew install ibrahem-al/tap/loadcap (${{ matrix.os }})
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Install as the README says
+        run: |
+          [ "$RUNNER_OS" != Linux ] || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew update
+          dirname "$(command -v brew)" >> "$GITHUB_PATH"
+          brew install ibrahem-al/tap/loadcap
+      - run: loadcap --version
+      - run: |
+          loadcap init
+          loadcap run --cpu 1 --ram 0.5 -- echo leased 2>&1 | tee out.txt
+          grep -q leased out.txt
+          if grep -q "coordinator unavailable" out.txt; then exit 1; fi
+          loadcap status
+          loadcap uninstall
+      - run: brew test ibrahem-al/tap/loadcap
