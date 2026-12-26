@@ -9,8 +9,8 @@ class Loadcap < Formula
 
   desc "Local compute governor for parallel AI coding agents and heavy dev builds"
   homepage "https://github.com/Ibrahem-al/loadcap"
-  url "https://github.com/Ibrahem-al/loadcap/releases/download/v0.2.1/loadcap-0.2.1.tar.gz"
-  sha256 "656535c2c10c7b354f7432fc4e7d64b2491b620e542b6e026c8de706252b2678"
+  url "https://github.com/Ibrahem-al/loadcap/releases/download/v0.3.0/loadcap-0.3.0.tar.gz"
+  sha256 "9c9949f962b9ec0f3a4e103bc486428a26c6239cbd2045a59e3e546f77c04b04"
   license "Apache-2.0"
 
   depends_on "pydantic" => :no_linkage # bottled, so users do not need Rust to build pydantic-core
