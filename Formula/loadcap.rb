@@ -9,8 +9,8 @@ class Loadcap < Formula
 
   desc "Local build queue for parallel coding agents"
   homepage "https://github.com/Ibrahem-al/loadcap"
-  url "https://github.com/Ibrahem-al/loadcap/releases/download/v0.6.2/loadcap-0.6.2.tar.gz"
-  sha256 "ab5e7e47b30204896bfd52c5a195d568c4a6ae65264cba4d8dd78d028e90a511"
+  url "https://github.com/Ibrahem-al/loadcap/releases/download/v0.7.0/loadcap-0.7.0.tar.gz"
+  sha256 "f45f09d493ba5027d116419266757094a7ac615e12df532b487024fa960ec07e"
   license "Apache-2.0"
 
   depends_on "pydantic" => :no_linkage # bottled, so users do not need Rust to build pydantic-core
