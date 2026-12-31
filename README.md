@@ -1,14 +1,21 @@
-# Ibrahem-al/homebrew-tap
+# Homebrew tap for loadcap
 
-Homebrew formulae for [loadcap](https://github.com/Ibrahem-al/loadcap), a local compute governor for
-parallel AI coding agents and heavy dev builds.
+[loadcap](https://github.com/Ibrahem-al/loadcap) is a local build queue for parallel coding agents. When Codex, Claude Code and
+your own terminals build and test at once, each job waits until its CPU and RAM request fits. [Website](https://ibrahem-al.github.io/loadcap/)
 
 ```bash
 brew install ibrahem-al/tap/loadcap
 loadcap init
 ```
 
+`loadcap init` asks before it sets up a login service and your agents. To only try it: `loadcap start`, then `loadcap doctor`, which
+shows one job waiting for another.
+
+Upgrade: `brew update && brew upgrade loadcap`, then `loadcap doctor`.
 Before `brew uninstall loadcap`, run `loadcap uninstall` to remove the background service.
+Something doesn't work? [Open an issue](https://github.com/Ibrahem-al/loadcap/issues/new/choose) in loadcap's repository.
+
+To see the queue inside Orca or Herdr: [loadcap-panel](https://github.com/Ibrahem-al/loadcap-panel).
 
 ## How updates arrive
 
