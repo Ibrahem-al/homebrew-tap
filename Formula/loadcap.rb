@@ -7,10 +7,10 @@
 class Loadcap < Formula
   include Language::Python::Virtualenv
 
-  desc "Local compute governor for parallel AI coding agents and heavy dev builds"
+  desc "Local build queue for parallel coding agents"
   homepage "https://github.com/Ibrahem-al/loadcap"
-  url "https://github.com/Ibrahem-al/loadcap/releases/download/v0.5.1/loadcap-0.5.1.tar.gz"
-  sha256 "b93d743b34c68e88b8f878e25e1d657ab255492c7c0fd7e2e73a79f23070190e"
+  url "https://github.com/Ibrahem-al/loadcap/releases/download/v0.6.0/loadcap-0.6.0.tar.gz"
+  sha256 "0744d11a7ee6a584df19c7a1b468406c8343d1a01fa79c80a3ac3fa35521952f"
   license "Apache-2.0"
 
   depends_on "pydantic" => :no_linkage # bottled, so users do not need Rust to build pydantic-core
@@ -77,8 +77,10 @@ class Loadcap < Formula
       Set up the background coordinator (a launchd user agent or systemd user unit; no root)
       and see how to hook up your coding agents:
         loadcap init
-      After `brew upgrade`, run `loadcap init` again to restart it on the new version.
-      Before `brew uninstall loadcap`, remove the service:
+      After `brew upgrade`, the old version keeps running. This says how to restart it:
+        loadcap doctor
+      Before `brew uninstall loadcap`, remove the agents' rules and hooks, and the service:
+        loadcap agents uninstall --all
         loadcap uninstall
     EOS
   end
@@ -89,6 +91,7 @@ class Loadcap < Formula
     ENV["LOADCAP_HOME"] = testpath/"home"
     ENV["LOADCAP_PORT"] = free_port.to_s
     begin
+      system bin/"loadcap", "start" # (`loadcap run` starts none in a CI job)
       output = shell_output("#{bin}/loadcap run --cpu 1 --ram 0.5 -- /bin/echo leased 2>&1")
       assert_match "leased", output
       # `run` still runs the command when no coordinator comes up, so check that one did
