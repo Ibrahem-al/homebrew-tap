@@ -76,7 +76,7 @@ jobs:
           loadcap init
           loadcap run --cpu 1 --ram 0.5 -- echo leased 2>&1 | tee out.txt
           grep -q leased out.txt
-          if grep -q "coordinator unavailable" out.txt; then exit 1; fi
+          if grep -qE "coordinator unavailable|the queue can't be reached" out.txt; then exit 1; fi
           loadcap status
           loadcap uninstall
       - run: brew test ibrahem-al/tap/loadcap
