@@ -12,7 +12,7 @@ loadcap init
 shows one job waiting for another.
 
 Upgrade: `brew update && brew upgrade loadcap`, then `loadcap doctor`.
-Before `brew uninstall loadcap`, run `loadcap uninstall` to remove the background service.
+Before `brew uninstall loadcap`, run `loadcap agents uninstall --all` if you set up agents, then `loadcap uninstall` to remove the background service.
 Something doesn't work? [Open an issue](https://github.com/Ibrahem-al/loadcap/issues/new/choose) in loadcap's repository.
 
 To see the queue inside Orca or Herdr: [loadcap-panel](https://github.com/Ibrahem-al/loadcap-panel).
